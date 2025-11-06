@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "640257233553",
+    "project_id": "game-cards-ade8c",
+    "storage_bucket": "game-cards-ade8c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:640257233553:android:17183ad902df76b917e530",
+        "android_client_info": {
+          "package_name": "com.example.card"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDM8Gu0i5_KNU0yhFAztjXmohYXHHuZUuI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
