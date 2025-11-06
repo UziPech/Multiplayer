@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../ads/banner_ad_widget.dart';
 import '../audio/audio_controller.dart';
 import '../audio/sounds.dart';
 import '../settings/settings.dart';
@@ -70,6 +71,7 @@ class MainMenuScreen extends StatelessWidget {
             _gap,
             const Text('Music by Mr Smith'),
             _gap,
+            BannerAdWidget(),
           ],
         ),
       ),

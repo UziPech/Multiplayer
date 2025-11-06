@@ -15,6 +15,7 @@ import '../audio/sounds.dart';
 import '../game_internals/board_state.dart';
 import '../game_internals/score.dart';
 import '../multiplayer/firestore_controller.dart';
+import '../multiplayer/firestore_debug_widget.dart';
 import '../style/confetti.dart';
 import '../style/my_button.dart';
 import '../style/palette.dart';
@@ -46,6 +47,8 @@ class _PlaySessionScreenState extends State<PlaySessionScreen> {
   late final BoardState _boardState;
 
   FirestoreController? _firestoreController;
+
+  bool _isInitialized = false;
 
   @override
   Widget build(BuildContext context) {
@@ -79,6 +82,11 @@ class _PlaySessionScreenState extends State<PlaySessionScreen> {
                       ),
                     ),
                   ),
+                  // Widget de debug para verificar conexión con Firestore
+                  if (_firestoreController != null)
+                    FirestoreDebugWidget(
+                      firestore: _firestoreController!.instance,
+                    ),
                   const Spacer(),
                   // The actual UI of the game.
                   const BoardWidget(),
@@ -117,24 +125,33 @@ class _PlaySessionScreenState extends State<PlaySessionScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    if (!_isInitialized) {
+      _isInitialized = true;
+
+      final firestore = context.read<FirebaseFirestore?>();
+      if (firestore == null) {
+        _log.warning(
+          "Firestore instance wasn't provided. "
+          'Running without _firestoreController.',
+        );
+      } else {
+        _firestoreController = FirestoreController(
+          instance: firestore,
+          boardState: _boardState,
+        );
+        _log.fine('FirestoreController initialized successfully');
+      }
+    }
+  }
+
+  @override
   void initState() {
     super.initState();
     _startOfPlay = DateTime.now();
     _boardState = BoardState(onWin: _playerWon);
-
-    final firestore = context.read<FirebaseFirestore?>();
-    if (firestore == null) {
-      _log.warning(
-        "Firestore instance wasn't provided. "
-        'Running without _firestoreController.',
-      );
-    } else {
-      _firestoreController = FirestoreController(
-        instance: firestore,
-        boardState: _boardState,
-      );
-    }
-
     _log.fine('Done initializing');
   }
 
